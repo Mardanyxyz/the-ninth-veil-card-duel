@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Veil — a simultaneous-reveal card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" aria-label="The Ninth Veil card duel">
+    <div class="veil-arcs" aria-hidden="true"></div>
+
+    <!-- left rail: duelists -->
+    <aside class="rail rail-left">
+      <section class="panel duelist foe-panel" id="foe-panel"></section>
+      <section class="panel triangle-panel" id="triangle-panel"></section>
+      <section class="panel duelist you-panel" id="you-panel"></section>
+    </aside>
+
+    <!-- centre table -->
+    <main class="table">
+      <div class="foe-hand-row">
+        <div class="hand-label" id="foe-hand-label">SISTER VESPER'S HAND</div>
+        <div class="foe-hand" id="foe-hand"></div>
+        <div class="deck-count" id="foe-deck"></div>
+      </div>
+
+      <div class="arena" id="arena">
+        <div class="arena-slot" id="slot-you"></div>
+        <div class="arena-centre">
+          <div class="round-badge" id="round-badge">ROUND 1</div>
+          <div class="versus" id="versus">✦</div>
+          <div class="banner" id="banner">Commit a card. Vesper commits in the same breath.</div>
+          <button class="reveal-btn" id="reveal-btn" type="button">REVEAL BOTH CARDS&nbsp; ⏎</button>
+        </div>
+        <div class="arena-slot" id="slot-foe"></div>
+      </div>
+
+      <div class="your-hand-row">
+        <div class="hand-label gold">YOUR HAND — click a card, then reveal · keys 1–7 + Enter</div>
+        <div class="your-hand" id="your-hand"></div>
+      </div>
+    </main>
+
+    <!-- right rail: round, log, controls -->
+    <aside class="rail rail-right">
+      <section class="panel score-panel" id="score-panel"></section>
+      <section class="panel log-panel">
+        <h3>DUEL LOG</h3>
+        <div class="log" id="log"></div>
+      </section>
+      <div class="rail-buttons">
+        <button type="button" id="help-btn">? HOW TO PLAY</button>
+        <button type="button" id="sound-btn">♪ SOUND ON</button>
+        <button type="button" id="restart-btn">↻ NEW DUEL</button>
+      </div>
+    </aside>
+
+    <!-- title screen -->
+    <div class="overlay" id="title-screen">
+      <div class="title-left">
+        <div class="title-kicker">A SIMULTANEOUS-REVEAL CARD DUEL</div>
+        <h1>THE NINTH<br><span>VEIL</span></h1>
+        <p class="title-sub">You and Sister Vesper commit one card in secret, then flip
+          together. <b class="c-blade">Blade cuts Hex</b> · <b class="c-hex">Hex unravels Veil</b> ·
+          <b class="c-veil">Veil blunts Blade</b>. Win the read, bank Momentum, tear her veil to zero.</p>
+        <div class="difficulty-row" id="difficulty-row"></div>
+        <button class="big-btn" id="start-btn" type="button">BEGIN THE DUEL&nbsp; ⏎</button>
+        <div class="title-keys">Mouse or keys 1–7 to commit · Enter to reveal · H help · M mute · R restart</div>
+      </div>
+      <div class="title-fan" id="title-fan" aria-hidden="true"></div>
+    </div>
+
+    <!-- help -->
+    <div class="overlay hidden" id="help-screen">
+      <div class="sheet">
+        <h2>How the duel is fought</h2>
+        <div class="help-grid">
+          <div><h4>1 · Commit in secret</h4><p>Each round you both secretly commit one card from a 5-card hand (or Hold Breath for +2 Focus). Cards cost Focus; you gain 1 Focus a round, up to 6.</p></div>
+          <div><h4>2 · Reveal together</h4><p>Stance advantage adds +3 power: Blade cuts Hex, Hex unravels Veil, Veil blunts Blade. Rite stands outside the triangle and restores.</p></div>
+          <div><h4>3 · Resolve in order</h4><p>Shields rise first — a Veil flipped this round blunts a Blade flipped with it. Then blows land through Shield, hexes drain and wither, wither bites.</p></div>
+          <div><h4>4 · Momentum</h4><p>Winning the stance read banks 1 Momentum. At 3, your next card surges +4 power. First veil to 0 Life tears; after 16 rounds, higher Life wins.</p></div>
+        </div>
+        <p class="help-note">Vesper remembers the suits you show her. Feint with Rite, punish her habits, and never heal a full veil.</p>
+        <button class="big-btn" id="help-close" type="button">BACK TO THE DUEL</button>
+      </div>
+    </div>
+
+    <!-- win / loss -->
+    <div class="overlay hidden" id="end-screen">
+      <div class="sheet end-sheet" id="end-sheet"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
